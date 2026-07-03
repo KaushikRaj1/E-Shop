@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "574331175944",
+    "project_id": "e-shop-d1310",
+    "storage_bucket": "e-shop-d1310.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:574331175944:android:d692bb21623fb15b25bdbd",
+        "android_client_info": {
+          "package_name": "com.example.easyshop"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA8X_8njosOE1Yh16Hc_Qin2bjoRpBDvnM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:574331175944:android:702dcf566b622b6a25bdbd",
+        "android_client_info": {
+          "package_name": "com.example.eshop"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA8X_8njosOE1Yh16Hc_Qin2bjoRpBDvnM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
