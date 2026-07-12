@@ -2,6 +2,7 @@ package com.example.eshop.pages
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -53,24 +54,12 @@ fun CartPage(modifier: Modifier = Modifier) {
         }
     }
 
-//    LaunchedEffect(Unit) {
-//        Firebase.firestore.collection("users")
-//            .document(FirebaseAuth.getInstance().currentUser?.uid!!)
-//            .get().addOnCompleteListener {
-//                if (it.isSuccessful) {
-//                    val result = it.result.toObject(UserModel::class.java)
-//                    if (result != null) {
-//                        userModel.value = result
-//                    }
-//                }
-//            }
-//    }
 
 
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(start = 16.dp, end = 16.dp, bottom = 16.dp)
     ) {
         Text(
             text = "Your Cart", style = TextStyle(
@@ -78,6 +67,8 @@ fun CartPage(modifier: Modifier = Modifier) {
                 fontWeight = FontWeight.Bold
             )
         )
+
+        Spacer(modifier = Modifier.height(20.dp))
 
         if(userModel.value.cartItems.isNotEmpty()){
             LazyColumn(

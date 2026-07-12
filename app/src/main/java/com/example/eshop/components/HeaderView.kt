@@ -47,16 +47,15 @@ fun HeaderView(modifier: Modifier = Modifier) {
             }
     }
 
+
     Row(
         modifier = Modifier
-            .fillMaxWidth()
-            .padding(bottom = 10.dp),
+            .fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
 
         Column {
-
             Text(
                 text = "Welcome Back 👋",
                 color = Color.Gray,

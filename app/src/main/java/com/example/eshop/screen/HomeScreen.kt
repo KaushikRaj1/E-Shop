@@ -77,8 +77,8 @@ fun HomeScreen(modifier: Modifier = Modifier, navController: NavHostController) 
                 }
             }
         }
-    ) {
-        ContentScreen(modifier = Modifier.padding(it), selectedIndex)
+    ) { innerPadding ->
+        ContentScreen(modifier = Modifier.padding(innerPadding), selectedIndex)
     }
 }
 

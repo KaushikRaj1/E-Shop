@@ -17,11 +17,10 @@ class MainActivity : ComponentActivity(), PaymentResultListener {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            EShopTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    AppNavigation(Modifier.padding(innerPadding))
-                }
+            EShopTheme(darkTheme = false) {
+                AppNavigation()
             }
+
         }
     }
 

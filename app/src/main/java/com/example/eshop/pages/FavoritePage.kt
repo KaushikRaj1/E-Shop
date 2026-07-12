@@ -34,48 +34,76 @@ fun FavoritePage(modifier: Modifier = Modifier) {
 
     var context = LocalContext.current
 
-    LaunchedEffect(Unit) {
+    fun loadFavorites() {
         val favList = AppUtil.getFavoriteList(context)
-        if(favList.isEmpty()){
+
+        if (favList.isEmpty()) {
             productsList.value = emptyList()
-        } else {
-            Firebase.firestore.collection("data").document("stock")
-                .collection("products")
-                .whereIn("id", favList.toList())
-                .get().addOnCompleteListener() {
-                    if (it.isSuccessful) {
-                        val resultList = it.result.documents.mapNotNull { doc ->
-                            doc.toObject(ProductModel::class.java)
-                        }
-                        productsList.value = resultList.plus(resultList).plus(resultList)
-                    }
-                }
+            return
         }
 
+        Firebase.firestore.collection("data")
+            .document("stock")
+            .collection("products")
+            .whereIn("id", favList.toList())
+            .get()
+            .addOnSuccessListener { result ->
+
+                productsList.value =
+                    result.documents.mapNotNull {
+                        it.toObject(ProductModel::class.java)
+                    }
+            }
     }
+
+    LaunchedEffect(Unit) {
+        loadFavorites()
+    }
+
+//    LaunchedEffect(Unit) {
+//        val favList = AppUtil.getFavoriteList(context)
+//        if(favList.isEmpty()){
+//            productsList.value = emptyList()
+//        } else {
+//            Firebase.firestore.collection("data").document("stock")
+//                .collection("products")
+//                .whereIn("id", favList.toList())
+//                .get().addOnCompleteListener() {
+//                    if (it.isSuccessful) {
+//                        val resultList = it.result.documents.mapNotNull { doc ->
+//                            doc.toObject(ProductModel::class.java)
+//                        }
+//                        productsList.value = resultList
+//                    }
+//                }
+//        }
+//
+//    }
 
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(16.dp)
+            .padding(start = 16.dp, end = 16.dp)
     ) {
         Text(
-            text = "Your Cart", style = TextStyle(
+            text = "Your Favourite", style = TextStyle(
                 fontSize = 22.sp,
                 fontWeight = FontWeight.Bold
             )
         )
+        Spacer(modifier = Modifier.padding(10.dp))
 
-        if(productsList.value.isNotEmpty()){
-            LazyColumn(
-                modifier = modifier
-                    .fillMaxSize()
-                    .padding(16.dp)
-            ) {
+        if (productsList.value.isNotEmpty()) {
+            LazyColumn {
                 items(productsList.value.chunked(2)) { rowItems ->
                     Row() {
                         rowItems.forEach {
-                            ProductItemView(product = it, modifier = Modifier.weight(1f))
+                            ProductItemView(
+                                product = it,
+                                modifier = Modifier.weight(1f),
+                                onFavoriteChanged = {
+                                    loadFavorites()
+                                })
                         }
 
                         if (rowItems.size == 1) {
