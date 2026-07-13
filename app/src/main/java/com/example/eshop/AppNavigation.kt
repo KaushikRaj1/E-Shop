@@ -10,10 +10,12 @@ import com.example.eshop.pages.CategoryProductsPage
 import com.example.eshop.pages.CheckoutPage
 import com.example.eshop.pages.OrdersPage
 import com.example.eshop.pages.ProductDetailsPage
+import com.example.eshop.pages.SearchPage
 import com.example.eshop.screen.AuthScreen
 import com.example.eshop.screen.HomeScreen
 import com.example.eshop.screen.LoginScreen
 import com.example.eshop.screen.SignUpScreen
+import com.example.eshop.screen.SplashScreen
 import com.google.firebase.Firebase
 import com.google.firebase.auth.auth
 
@@ -24,11 +26,15 @@ fun AppNavigation(modifier: Modifier = Modifier) {
     GlobalNavigation.navController = navController
 
 
-    val isLoggedIn = Firebase.auth.currentUser != null
+//    val isLoggedIn = Firebase.auth.currentUser != null
+//
+//    val firstPage = if (isLoggedIn) "home" else "auth"
 
-    val firstPage = if (isLoggedIn) "home" else "auth"
+    NavHost(navController = navController, startDestination = "splash") {
 
-    NavHost(navController = navController, startDestination = firstPage) {
+        composable("splash") {
+            SplashScreen(modifier)
+        }
         composable("auth") {
             AuthScreen(modifier, navController)
         }
@@ -61,6 +67,10 @@ fun AppNavigation(modifier: Modifier = Modifier) {
 
         composable("orders") {
             OrdersPage(modifier)
+        }
+
+        composable("search"){
+            SearchPage(modifier)
         }
     }
 }
