@@ -19,16 +19,21 @@ This project demonstrates modern Android development practices including authent
 
 ## 📸 Screenshots
 
-> Add your screenshots here.
+| Splash | Login | Sign Up |
+|:-------:|:-----:|:-------:|
+| <img src="screenshots/splash.jpeg" width="220"/> | <img src="screenshots/login.jpeg" width="220"/> | <img src="screenshots/signup.jpeg" width="220"/> |
 
-| Home | Product | Cart                                           |
-|------|---------|------------------------------------------------|
-| <img src="screenshots/home.jpeg" width="250"/> | <img src="screenshots/product.jpeg" width="250"/> | <img src="screenshots/cart.jpeg" width="250"/> |
+| Home | Search | Product |
+|:----:|:------:|:-------:|
+| <img src="screenshots/home.jpeg" width="220"/> | <img src="screenshots/search.jpeg" width="220"/> | <img src="screenshots/product.jpeg" width="220"/> |
 
-| Wishlist                                           | Profile | Payment |
-|----------------------------------------------------|---------|---------|
-| <img src="screenshots/favorite.jpeg" width="250"/> | <img src="screenshots/profile.jpeg" width="250"/> | <img src="screenshots/payment.jpeg" width="250"/> |
+| Product Details | Cart | Favorite |
+|:---------------:|:----:|:---------:|
+| <img src="screenshots/productdetails.jpeg" width="220"/> | <img src="screenshots/cart.jpeg" width="220"/> | <img src="screenshots/favorite.jpeg" width="220"/> |
 
+| Checkout | Payment | Profile |
+|:--------:|:-------:|:-------:|
+| <img src="screenshots/checkout.jpeg" width="220"/> | <img src="screenshots/payment.jpeg" width="220"/> | <img src="screenshots/profile.jpeg" width="220"/> |
 ---
 
 ## 🛠 Tech Stack
@@ -46,7 +51,35 @@ This project demonstrates modern Android development practices including authent
 
 ## 🏗️ Architecture
 
-The application follows the MVVM (Model-View-ViewModel) architecture to ensure a clean and maintainable codebase.
+The application follows the **MVVM (Model–View–ViewModel)** architecture, ensuring a clear separation of concerns and making the codebase easier to maintain and scale.
+
+```text
+┌──────────────────────┐
+│  UI (Jetpack Compose)│
+└──────────┬───────────┘
+           │
+           ▼
+┌──────────────────────┐
+│      ViewModel       │
+└──────────┬───────────┘
+           │
+           ▼
+┌──────────────────────┐
+│      Repository      │
+└──────────┬───────────┘
+           │
+           ▼
+┌────────────────────────────────────────┐
+│ Firebase Authentication & Firestore    │
+└────────────────────────────────────────┘
+```
+
+### Architecture Flow
+
+- **UI (Jetpack Compose):** Displays the interface and handles user interactions.
+- **ViewModel:** Holds UI state and contains business logic.
+- **Repository:** Serves as the single source of truth by coordinating data operations.
+- **Firebase Services:** Manages user authentication and stores application data using Cloud Firestore.
 
 ## 📂 Project Structure
 ```
